@@ -28,4 +28,7 @@ export const AVAILABLE_LANGUAGES: { value: Language; label: string; flag: string
   { value: Language.ID, label: "Bahasa Indonesia", flag: "🇮🇩" },
   { value: Language.AR, label: "العربية", flag: "🇸🇦" },
   { value: Language.ZH, label: "繁體中文", flag: "🇹🇼" },
+  { value: Language.FR_CA, label: "Français (Canada)", flag: "🇨🇦" },
+  { value: Language.FI, label: "Suomi", flag: "🇫🇮" },
+  { value: Language.NB, label: "Norsk (Bokmål)", flag: "🇳🇴" },
 ];

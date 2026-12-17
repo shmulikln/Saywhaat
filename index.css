@@ -45,10 +45,10 @@
 }
 
 :root {
-  --safe-area-top: env(safe-area-inset-top, 0px);
-  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
-  --page-top-spacing: max(calc(env(safe-area-inset-top, 0px) + 8px), 42px);
-  --page-bottom-spacing: max(env(safe-area-inset-bottom, 0px), 16px);
+  --safe-area-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-area-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --page-top-spacing: max(calc(var(--safe-area-top) + 8px), 42px);
+  --page-bottom-spacing: max(var(--safe-area-bottom), 16px);
 }
 
 .pt-safe-top {

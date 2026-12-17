@@ -6,6 +6,9 @@ export enum Language {
   ID = 'id',
   AR = 'ar',
   ZH = 'zh',
+  FR_CA = 'fr-CA',
+  FI = 'fi',
+  NB = 'nb',
 }
 
 export enum GameState {

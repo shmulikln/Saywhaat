@@ -7,9 +7,10 @@ const config: CapacitorConfig = {
   server: {
     androidScheme: 'https'
   },
-  android: {
-    // This is the CRITICAL 2025 setting for Android 15+
-    adjustMarginsForEdgeToEdge: 'auto'
+  plugins: {
+    SystemBars: {
+      insetsHandling: 'css'
+    }
   }
 };
 

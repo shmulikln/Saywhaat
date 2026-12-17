@@ -72,6 +72,36 @@ export const CHAOS_NICKNAMES = {
     "磨树桩达人", "观鲸守护者", "空纸箱子", "差不多得了", "哈尔瓦糖照片", "炫酸奶达人",
     "WiFi盗贼", "沙发之王", "咖啡因丧尸", "拖延症晚期", "袜子怪兽",
     "尬聊冷场王", "半夜偷吃狂", "脑补过度狂", "应急零食松鼠", "戏精火烈鸟"
+  ],
+  [Language.FR_CA]: [
+    "Le Bouffon", "Capitaine Oubliette", "Sir Gloussement", "Professeur Pouding", "Agent Farceur",
+    "Duc des Gribouillis", "Madame Marmonne", "Le Chuchoteur Mystère", "L'Homme de Fer", "Le Duc",
+    "La Duchesse", "Le Roi", "Ourson Jujube", "Biscuit Sec", "Saucière à Poutine",
+    "Destructeur de Pizza", "Prophète du Croissant", "Espion du Frigo", "Cheval de Spaghat", "Monsieur Toast",
+    "Inspecteur de Cuillères", "Superviseur de Chats", "Plieuse de Serviettes", "Renifleur de Lingettes", "La Hache de Guerre",
+    "Aiguiseur de Souches", "Guetteur de Bélugas", "La Boîte de Carton", "C'est Assez Là", "Pot de Sirop d'Érable", "Mangeux de Yogourt",
+    "Voleur de Wi-Fi", "Seigneur du Divan", "Zombie de la Caféine", "Procrastinateur Pro", "Monstre des Bas",
+    "Maître des Silences Gênants", "Grignoteur de Minuit", "Le Cerveau en Surchauffe", "Cacheur de Grignotines", "Flamant du Drame"
+  ],
+  [Language.FI]: [
+    "Narri", "Kapteeni Hajamieli", "Sir Kikatus", "Professori Vanukas", "Agentti Höpsö",
+    "Töherrysten herttua", "Rouva Mutina", "Mysteerikuiskaaja", "Rautamies", "Herttua",
+    "Herttuatar", "Kuningas", "Nallekarkki", "Kuiva näkkäri", "Hummus",
+    "Pizzantuhoaja", "Croissanttiprofeetta", "Jääkaapin kyttääjä", "Pastahevonen", "Herra Paahtoleipä",
+    "Lusikkavalvoja", "Kissavalvoja", "Pyyhkeenviikkaaja", "Kosteuspyyhkeen nuuhkija", "Sotakirves",
+    "Kannonteroittaja", "Valasvahti", "Pahvilaatikko", "Nyt riittää", "Kuva halvasta", "Jogurtinsyöjä",
+    "WiFi-varas", "Sohvan valtias", "Kofeiinizombi", "Ammattivitkuttelija", "Sukkahirviö",
+    "Kiusallisen hiljaisuuden mestari", "Keskiyön napostelija", "Yliajattelija", "Hätäeväiden hamstraaja", "Draamaflamingo"
+  ],
+  [Language.NB]: [
+    "Hoffnarren", "Kaptein Glemsk", "Sir Fnise", "Professor Pudding", "Agent Tullebukk",
+    "Hertugen av Kruseduller", "Fru Mumle", "Den mystiske hviskeren", "Jernmannen", "Hertugen",
+    "Hertuginnen", "Kongen", "Gummibjørnen", "Tørr Kjeks", "Hummus",
+    "Pizzaknuseren", "Croissant-profeten", "Kjøleskapssniken", "Pastahesten", "Herr Toast",
+    "Skjeinspektøren", "Kattesjefen", "Håndklebretteren", "Våtserviettsnifferen", "Stridsøksa",
+    "Stubbesliperen", "Hvalkikeren", "Pappesken", "Nå får det holde", "Bilde av brunost", "Yoghurtspiseren",
+    "WiFi-tyven", "Sofakongen", "Koffeinzombien", "Proff Utsetter", "Sokkemonsteret",
+    "Pinlig Stillhet-mesteren", "Midnattsnaskeren", "Overtenkeren", "Nødsnacks-hamsteren", "Dramaflamingoen"
   ]
 };
 

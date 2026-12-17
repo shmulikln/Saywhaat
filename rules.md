@@ -81,7 +81,7 @@ The game supports two parallel gameplay modes sharing the same core state model 
 - Always check `Capacitor.isNativePlatform()` before executing native-only pathways.
 
 ### 2.3 Strict i18n & Bidirectional (RTL/LTR) Enforcement
-- **Supported Languages**: English (`en`), Hebrew (`he`), Portuguese (`pt`), Hindi (`hi`), Indonesian (`id`), Arabic (`ar`), Chinese (`zh`).
+- **Supported Languages**: English (`en`), Hebrew (`he`), Portuguese (`pt`), Hindi (`hi`), Indonesian (`id`), Arabic (`ar`), Chinese (`zh`), French (Canada) (`fr-CA`), Finnish (`fi`), Norwegian Bokmål (`nb`).
 - **RTL Handling**:
   - When `currentLang === Language.HE || currentLang === Language.AR`, the app sets `document.documentElement.dir = 'rtl'` and dynamically replaces fonts with `Secular One`.
   - Use logical Tailwind CSS utilities or bidirectional-aware classes (e.g. flex ordering and inset alignments that do not break in RTL).

@@ -1,7 +1,18 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { Language, AppTranslations } from '../types';
 import { DEFAULT_LANGUAGE, APP_VERSION } from '../constants';
-import { enTranslations, heTranslations, ptTranslations, hiTranslations, arTranslations, idTranslations, zhTranslations } from '../translations';
+import {
+  enTranslations,
+  heTranslations,
+  ptTranslations,
+  hiTranslations,
+  arTranslations,
+  idTranslations,
+  zhTranslations,
+  frCaTranslations,
+  fiTranslations,
+  nbTranslations,
+} from '../translations';
 
 const translationsData = {
   [Language.EN]: enTranslations,
@@ -11,6 +22,9 @@ const translationsData = {
   [Language.AR]: arTranslations,
   [Language.ID]: idTranslations,
   [Language.ZH]: zhTranslations,
+  [Language.FR_CA]: frCaTranslations,
+  [Language.FI]: fiTranslations,
+  [Language.NB]: nbTranslations,
 };
 
 const getInitialLanguage = (): Language => {
@@ -36,6 +50,9 @@ const getInitialLanguage = (): Language => {
         if (sysLang.startsWith('hi')) return Language.HI;
         if (sysLang.startsWith('id')) return Language.ID;
         if (sysLang.startsWith('zh')) return Language.ZH;
+        if (sysLang.startsWith('fr')) return Language.FR_CA;
+        if (sysLang.startsWith('fi')) return Language.FI;
+        if (sysLang.startsWith('nb') || sysLang.startsWith('no')) return Language.NB;
       }
     }
   } catch (error) {

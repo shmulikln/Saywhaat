@@ -447,7 +447,20 @@ const TurnScreen: React.FC = () => {
               </div>
               <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base font-bold whitespace-nowrap overflow-hidden">
                 <span className="text-white drop-shadow-sm font-extrabold truncate max-w-[110px] sm:max-w-[150px]">{guessNotification.guesserName}</span>
-                <span className="text-emerald-100 font-medium shrink-0">{language === Language.HE ? 'ניחש/ה' : (language === Language.AR ? 'خمّن' : (language === Language.PT ? 'acertou' : 'guessed'))}</span>
+                <span className="text-emerald-100 font-medium shrink-0">
+                  {({
+                    [Language.EN]: 'guessed',
+                    [Language.HE]: 'ניחש/ה',
+                    [Language.PT]: 'acertou',
+                    [Language.HI]: 'सही अनुमान',
+                    [Language.ID]: 'menebak',
+                    [Language.AR]: 'خمّن',
+                    [Language.ZH]: '猜對了',
+                    [Language.FR_CA]: 'a deviné',
+                    [Language.FI]: 'arvasi',
+                    [Language.NB]: 'gjettet',
+                  }[language] || 'guessed')}
+                </span>
                 <span className="text-amber-300 font-black tracking-wide drop-shadow-md truncate max-w-[110px] sm:max-w-[160px]">"{guessNotification.word}"</span>
                 <span className="bg-amber-400 text-purple-950 text-[10px] sm:text-xs font-black px-2 sm:px-2.5 py-0.5 rounded-full shadow-sm shrink-0">
                   +{guessNotification.points || 1} {t('pointsSuffix')}
