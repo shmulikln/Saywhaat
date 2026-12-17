@@ -16,7 +16,6 @@ const WelcomeScreen: React.FC = () => {
   const [videoError, setVideoError] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const langMenuRef = useRef<HTMLDivElement>(null);
 
   // Tutorial Video URL (Uses new tutorial.mp4)
   const base = (import.meta as any).env?.BASE_URL || '/';
@@ -41,19 +40,24 @@ const WelcomeScreen: React.FC = () => {
       setDeferredPrompt(e);
     };
     window.addEventListener('beforeinstallprompt', handler);
-    
-    const handleClickOutside = (event: MouseEvent) => {
-      if (langMenuRef.current && !langMenuRef.current.contains(event.target as Node)) {
-        setIsLangMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handler);
-      document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isLangMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsLangMenuOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isLangMenuOpen]);
 
   useEffect(() => {
     if (showTutorial && !isYouTube && videoRef.current) {
@@ -119,8 +123,6 @@ const WelcomeScreen: React.FC = () => {
     navigate('/setup', { state: { intent: tab } });
   };
 
-  const currentLangObj = AVAILABLE_LANGUAGES.find(l => l.value === language) || AVAILABLE_LANGUAGES[0];
-
   return (
     <div className="min-h-screen flex flex-col items-center justify-between p-4 pt-safe-top sm:p-6 sm:pt-safe-top relative overflow-x-hidden">
       {/* Top 45% of page: Logo */}
@@ -143,45 +145,25 @@ const WelcomeScreen: React.FC = () => {
              {t('howToPlayButton')}
            </button>
 
-           {/* Custom Language Dropdown */}
-           <div className="relative" ref={langMenuRef}>
-             <button 
-               onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-               className="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-4 py-2.5 rounded-full border border-white/20 backdrop-blur-md shadow-md transition-all active:scale-95 whitespace-nowrap shrink-0"
-             >
-               <span className="text-xs font-black uppercase tracking-wider text-white whitespace-nowrap">
-                 {language === Language.EN ? 'GB' : language.toUpperCase()}
-               </span>
-               <svg xmlns="http://www.w3.org/2000/svg" className={`h-3.5 w-3.5 text-white/80 shrink-0 transition-transform duration-200 ${isLangMenuOpen ? 'rotate-180' : ''}`} viewBox="0 0 20 20" fill="currentColor">
-                 <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-               </svg>
-             </button>
-
-             {isLangMenuOpen && (
-               <div className="absolute right-0 mt-2 w-56 max-h-[60vh] overflow-y-auto bg-[#4c1d95]/90 backdrop-blur-xl rounded-2xl border border-white/20 shadow-2xl z-[110] animate-word-snap">
-                 <div className="py-1">
-                   {AVAILABLE_LANGUAGES.map((lang) => (
-                     <button
-                       key={lang.value}
-                       onClick={() => {
-                         setLanguage(lang.value);
-                         setIsLangMenuOpen(false);
-                       }}
-                       className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-left transition-colors ${language === lang.value ? 'bg-white/20 text-[#FBBF24]' : 'text-white hover:bg-white/10'}`}
-                     >
-                       <span className="text-xl">{lang.flag}</span>
-                       <span className="flex-grow">{lang.label}</span>
-                       {language === lang.value && (
-                         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-[#FBBF24]" viewBox="0 0 20 20" fill="currentColor">
-                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                         </svg>
-                       )}
-                     </button>
-                   ))}
-                 </div>
-               </div>
-             )}
-           </div>
+           {/* Language Selector Trigger */}
+           <button
+             type="button"
+             onClick={() => {
+               triggerHaptic('LIGHT');
+               setIsLangMenuOpen(true);
+             }}
+             aria-haspopup="dialog"
+             aria-expanded={isLangMenuOpen}
+             aria-label={t('languageLabel')}
+             className="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-4 py-2.5 rounded-full border border-white/20 backdrop-blur-md shadow-md transition-all active:scale-95 whitespace-nowrap shrink-0"
+           >
+             <span className="text-xs font-black uppercase tracking-wider text-white whitespace-nowrap">
+               {language === Language.EN ? 'GB' : language.toUpperCase()}
+             </span>
+             <svg xmlns="http://www.w3.org/2000/svg" className={`h-3.5 w-3.5 text-white/80 shrink-0 transition-transform duration-200 ${isLangMenuOpen ? 'rotate-180' : ''}`} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+               <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+             </svg>
+           </button>
         </div>
 
         {/* Action Buttons Stack - Tactile 3D Capsule Buttons */}
@@ -233,6 +215,74 @@ const WelcomeScreen: React.FC = () => {
           Privacy Policy
         </a>
       </div>
+
+      {/* Language Selection Modal */}
+      {isLangMenuOpen && (
+        <div
+          className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md overscroll-contain animate-modal-backdrop-enter"
+          onClick={() => setIsLangMenuOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="lang-modal-title"
+        >
+          <div
+            className="w-full max-w-sm max-h-[80dvh] flex flex-col bg-gradient-to-b from-[#2e1065]/95 to-[#1e1b4b]/95 backdrop-blur-xl rounded-3xl border border-white/20 shadow-[0_25px_60px_rgba(0,0,0,0.6)] text-white overflow-hidden animate-modal-enter"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/10 shrink-0">
+              <h2
+                id="lang-modal-title"
+                className="text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 text-start"
+              >
+                {t('languageLabel')}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setIsLangMenuOpen(false)}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition-colors shrink-0 active:scale-90"
+                aria-label="Close"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Scrollable Language List */}
+            <div className="overflow-y-auto overscroll-contain p-2.5 space-y-1">
+              {AVAILABLE_LANGUAGES.map((lang) => {
+                const isSelected = language === lang.value;
+                return (
+                  <button
+                    key={lang.value}
+                    type="button"
+                    onClick={() => {
+                      triggerHaptic('LIGHT');
+                      setLanguage(lang.value);
+                      setIsLangMenuOpen(false);
+                    }}
+                    aria-pressed={isSelected}
+                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold text-start transition-colors active:scale-[0.99] ${
+                      isSelected
+                        ? 'bg-white/20 text-[#FBBF24] ring-1 ring-[#FBBF24]/40'
+                        : 'text-white hover:bg-white/10'
+                    }`}
+                  >
+                    <span className="text-xl leading-none shrink-0" aria-hidden="true">{lang.flag}</span>
+                    <span className="flex-grow truncate">{lang.label}</span>
+                    {isSelected && (
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-[#FBBF24] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Tutorial Overlay */}
       {showTutorial && (
