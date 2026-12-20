@@ -70,7 +70,9 @@ const SetupScreen: React.FC = () => {
   // Online State
   const [hostName, setHostName] = useState('');
   const [joinPlayerName, setJoinPlayerName] = useState('');
-  const [joinGameCode, setJoinGameCode] = useState('');
+  const [joinGameCode, setJoinGameCode] = useState(
+    () => (location.state?.gameId ? String(location.state.gameId).trim().toUpperCase() : '')
+  );
   const [detectedGameMode, setDetectedGameMode] = useState<'ffa' | 'teams' | null>(null);
   const [detectedTeams, setDetectedTeams] = useState<{ team1: { name: string }; team2: { name: string } } | null>(null);
   const [selectedJoinTeamId, setSelectedJoinTeamId] = useState<'team1' | 'team2'>('team1');

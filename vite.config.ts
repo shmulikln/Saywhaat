@@ -10,8 +10,9 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
   return {
-    // ESSENTIAL FOR MOBILE: This makes asset paths relative (./) instead of absolute (/)
-    base: './',
+    // Root-relative base ensures nested SPA routes (e.g. /join/ABCD) resolve /assets/* properly
+    // on Firebase Hosting while remaining compatible with Capacitor 8 (androidScheme: 'https').
+    base: '/',
 
     server: {
       port: 3000,

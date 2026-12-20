@@ -56,13 +56,14 @@ const App: React.FC = () => {
 
     // 2. Check for path parameter if no query param found
     if (!gameId && path.startsWith('/join/')) {
-      const pathSegments = path.split('/');
-      if (pathSegments.length > 2 && pathSegments[2]) {
-        gameId = pathSegments[2];
+      const pathSegments = path.split('/').filter(Boolean);
+      if (pathSegments.length >= 2 && pathSegments[1]) {
+        gameId = pathSegments[1];
       }
     }
 
     if (gameId) {
+      const normalizedGameId = gameId.trim().toUpperCase();
       const isAndroid = /android/i.test(navigator.userAgent);
       if (isAndroid && Capacitor.getPlatform() === 'web') {
         window.location.href = 'https://play.google.com/store/apps/details?id=com.saywhaaat.app';
@@ -74,7 +75,7 @@ const App: React.FC = () => {
       navigate('/setup', { 
         state: { 
           intent: 'join', 
-          gameId: gameId,
+          gameId: normalizedGameId,
           lang: lang
         },
         replace: true 
@@ -109,30 +110,34 @@ const App: React.FC = () => {
 
         const urlObject = new URL(url);
         const searchParams = urlObject.searchParams;
-        const gameIdFromQuery = searchParams.get('gameId');
+        const lang = searchParams.get('lang');
+        const gameIdFromQuery = searchParams.get('joinGameId') || searchParams.get('gameId');
 
         if (gameIdFromQuery) {
 
           navigate('/setup', {
             state: {
               intent: 'join',
-              gameId: gameIdFromQuery
+              gameId: gameIdFromQuery.trim().toUpperCase(),
+              lang: lang
             },
             replace: true
           });
           return;
         }
         
-        // Fallback for path-based links
-        const path = urlObject.pathname;
-        if (path.includes('/join/') || path.includes('/lobby/')) {
-            const gameIdFromPath = path.split('/').pop();
+        // Fallback for path-based links (/join/:gameId or /lobby/:gameId)
+        const pathSegments = urlObject.pathname.split('/').filter(Boolean);
+        const joinIndex = pathSegments.findIndex((seg) => seg === 'join' || seg === 'lobby');
+        if (joinIndex !== -1 && pathSegments[joinIndex + 1]) {
+            const gameIdFromPath = pathSegments[joinIndex + 1].trim().toUpperCase();
             if (gameIdFromPath) {
 
                 navigate('/setup', {
                     state: {
                         intent: 'join',
-                        gameId: gameIdFromPath
+                        gameId: gameIdFromPath,
+                        lang: lang
                     },
                     replace: true
                 });
@@ -284,7 +289,7 @@ const App: React.FC = () => {
                   path="/gameover/:gameId" 
                   element={<ProtectedRoute><GameOverScreen /></ProtectedRoute>} 
                 />
-                {/* Add a /join route if your app logic expects it, or use navigate to lobby directly */}
+                <Route path="/join/:gameId" element={<LoadingScreen />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             )}
